@@ -1,4 +1,6 @@
-from itertools import count
+#For some reason on my (Molly) laptop I need to import the following line to run the code on my laptop each time
+#Leave this here, just for my quick access, you shouldn't have any issues running
+# py -3.14 -m pip install numpy matplotlib scipy
 
 import numpy as np
 import matplotlib.pyplot as plt
