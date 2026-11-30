@@ -3,6 +3,8 @@
 ## Required installations
 
 The folder .venv contains a python environment which has been configured to include the required libraries without the need for local installations.
+This environment uses python 3.14.2, so this will need to be installed on your device, and you may need to try changing your python interpreter if you run into problems.
+The codes here have been able to run on all of our devices locally with slightly different installations, so if there are issues it will likely be device specific rather than an issue with our coding.
 
 ## File 1: '1D Model (Task 2).py'
 
