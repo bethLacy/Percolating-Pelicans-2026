@@ -10,9 +10,12 @@ The codes here have been able to run on all of our devices locally with slightly
 
 This script is used for our investigation for task 2 (section 2 of the report).
 It simulates cluster number density in one dimension and compares the simulated results against the theoretical expectation.
-It produces one figure to compare these results visually.
-It also investigates average and characteristic cluster sizes, both theoretical and in simulations.
-It uses these cluster size results to estimate the corresponding exponents
+It also then computes the characteristic and average cluster size, both based on theory and simulations.
+It repeats this experiment for various values of p, creating a figure of results for the c.n.d. for each. 
+Using the results for cluster size, it creates two figures to show how they change with p, both in simulation and in theory.
+Finally, it uses the cluster size results to estimate the corresponding exponents using our simulated results, then compares these against the theoretical expectations.
+
+The results are explained in more depth in our report, and the process is explained by the comments directly in the code.
 
 ## File 2: '2D Model (Task 4,5).py'
 
