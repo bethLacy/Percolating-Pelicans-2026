@@ -22,7 +22,7 @@ from scipy import ndimage
 #lw, num = ndimage.label(m) #which cluster as site belongs to, number of clusters
 
 #This section is inspired by code from page 11 from the book, with suitable adjustments to suit our needs
-#SpanningClusterDensity will return the probability that a site belongs to the spanning cluster
+#SpanningClusterDensity will return the probability that a site belongs to a spanning cluster
 #Given a probability p and a lattice size L
 
 
@@ -42,11 +42,11 @@ def spanningClusterDensity(p, L):
 
         if len(perc) > 0:
             Ni= Ni + 1
-        elif len(perc_2) > 0:
+        elif len(perc_2) > 0: #different from book, we are more thorough here and account for spanning in both directions
             Ni= Ni + 1
 
         i= i + 1
-    return Ni/N #returns the probability that a site belongs to the spanning cluster a.k.a the spanning cluster density
+    return Ni/N #returns the probability that a site belongs to a spanning cluster a.k.a the spanning cluster density
 
 #Testing the density of spanning clusters
 result = spanningClusterDensity(0.59, 200)
