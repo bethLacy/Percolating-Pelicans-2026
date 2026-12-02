@@ -25,4 +25,5 @@ It simulates cluster number density in two dimensions...
 ## File 3: 'Spanning Cluster Density (Task 6,7).py'
 
 This script is used for our investigation for tasks 6 and 7 (section 5 of the report).
-It...
+It calculates the density of the spanning cluster and probability of a spanning cluster across a range of probabilities for different values of L, we investigated L across powers of two (L= 16, 32, 64, 128). 
+Expect a runtime of a few minutes as lots of iterations are required for the larger arrays.

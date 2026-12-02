@@ -1,0 +1,107 @@
+#For some reason on my (Molly) laptop I need to import the following line to run the code on my laptop each time
+#Leave this here, just for my quick access, you shouldn't have any issues running
+# py -3.14 -m pip install numpy matplotlib scipy
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+#Writing a simulation to find the density of a spanning cluster Task 6
+
+#Setting up a 4x4 test array below, similar to in the book Fig 1.2
+#p= 0.5 #probability of a site being occupied
+#z= np.random.rand(4,4) #generating a 4x4 array of random numbers between 0 and 1
+#m= z<p 
+
+#Test image of the 4x4 array
+#plt.imshow(m, cmap='gray')
+#plt.show()
+
+#importing the relevant builtin functions to find clusters
+#measurements deprecated, updated version to use ndimage instead as in task 2
+from scipy import ndimage 
+#lw, num = ndimage.label(m) #which cluster as site belongs to, number of clusters
+
+#This section is inspired by code from page 11 from the book, with suitable adjustments to suit our needs
+#SpanningClusterDensity will return the probability that a site belongs to a spanning cluster
+#Given a probability p and a lattice size L
+
+
+#Defining a function to find the density of spanning clusters Task 6
+
+def spanningClusterDensity(L):
+    N= 1000 #number of simulations
+    i= 0
+    p= np.linspace(0.4,1.0,200) #range of probability values from 0.4 to 1.0 with 100 points
+    Ni= np.zeros(len(p)) #number of simulations with a spanning cluster
+    total_area= np.zeros(len(p)) #initialise total area of spanning clusters to 0
+    for i in range(N):
+        z = np.random.rand(L,L) #generate a LxL array of random numbers between 0 and 1
+        for j in range(len(p)):
+            prob_threshold= p[j] #threshold probability for the current iteration
+            m = z < prob_threshold #array saying which sites are occupied or not, based on threshold prob
+            lw, num = ndimage.label(m) #which cluster as site belongs to, number of clusters
+
+            perc_x = np.intersect1d(lw[0,:],lw[-1,:]) #finds the clusters that touch the top and bottom of the lattice
+            perc = perc_x[np.where(perc_x>0)] #removes the 0 cluster from the lattice
+            perc_y = np.intersect1d(lw[:,0],lw[:,-1]) #finds the clusters that touch the left and right of the lattice
+            perc_2= perc_y[np.where(perc_y>0)] #removes the 0 cluster from the lattice    
+
+            if len(perc) > 0:
+                Ni[j] = Ni[j] + 1
+                area= ndimage.sum(m, lw, perc[0]) #finds the area of the first spanning cluster if multiple
+                total_area[j]= total_area[j] + area #adds this area to the total
+            elif len(perc_2) > 0: #different from book, we are more thorough here and account for spanning in both directions
+                Ni[j] = Ni[j] + 1
+                area2= ndimage.sum(m, lw, perc_2[0]) #finds the area of the first spanning cluster if multiple
+                total_area[j]= total_area[j] + area2 #adds this area to the total
+
+            i= i + 1
+
+        
+    P= total_area/(L*L*N) #density of a spanning cluster P(p,L)
+    P_final= P.tolist() #converting P to a list fixes issue of being labelled as an array
+    Pi= Ni/N #probability of a spanning cluster Pi(p,L)
+    Pi_final= Pi.tolist()
+    print(f"P(p, L) = {P}")
+    return  [P_final, Pi_final] #returns the density of a spanning cluster
+
+ 
+
+###Task 7: Plotting the density/probability of a spanning cluster P(p,L) against p for different L values
+
+#below code reused from task 2
+fontSize = 13   #force manually set font size for all figures
+plt.rcParams.update({
+    'font.size': fontSize,
+    'axes.labelsize': fontSize,
+    'axes.titlesize': fontSize,
+    'xtick.labelsize': fontSize,
+    'ytick.labelsize': fontSize,
+    'legend.fontsize': fontSize
+})
+p= np.linspace(0.4,1.0,200) #range of probability values from 0.4 to 1.0 with 200 points
+L1= spanningClusterDensity(16) 
+L2= spanningClusterDensity(32)
+L3= spanningClusterDensity(64)
+L4= spanningClusterDensity(128)
+
+plt.plot(p, L1[0], label='L=16')
+plt.plot(p, L2[0], label='L=32')
+plt.plot(p, L3[0], label='L=64')
+plt.plot(p, L4[0], label='L=128')
+plt.xlabel('Probability (p)')
+plt.ylabel('Density of Spanning Clusters P(p,L)')
+plt.legend()
+plt.show()  
+
+plt.plot(p, L1[1], label='L=16')
+plt.plot(p, L2[1], label='L=32')            
+plt.plot(p, L3[1], label='L=64')
+plt.plot(p, L4[1], label='L=128')
+plt.xlabel('Probability (p)')
+plt.ylabel(r'Probability of Spanning Cluster $\Pi(p,L)$')
+plt.legend()
+plt.show()  
+
+
+

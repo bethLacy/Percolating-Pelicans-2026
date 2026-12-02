@@ -33,7 +33,7 @@ import skimage
 def spanningClusterDensity(L):
     p= np.linspace(0.4,1.0,100) #range of probability values from 0.4 to 1.0 with 100 points
     its = len(p) #number of iterations for the probability values
-    N= 10#number of simulations
+    N= 1000#number of simulations
     Ni= np.zeros(its) #number of simulations with a spanning cluster
     total_area= np.zeros(its) #initialise total area of spanning clusters to 0
     i= 0
@@ -44,7 +44,7 @@ def spanningClusterDensity(L):
             lw, num = ndimage.label(m) #which cluster as site belongs to, number of clusters
             labelList = np.arange(lw.max() + 1) #creates a list of all the labels in the lattice
 
-            area= ndimage.sum(m, lw, index=labelList) #finds the area of each cluster and assigns it a cluster label
+            #area= ndimage.sum(m, lw, index=labelList) #finds the area of each cluster and assigns it a cluster label
             props= skimage.measure.regionprops(lw) #finds the properties of each cluster
             spanning= False
 
@@ -55,7 +55,7 @@ def spanningClusterDensity(L):
                     total_area[j] = total_area[j] + prop.area #adds the area of the spanning cluster to the total
                     break   
 
-        
+    print(total_area)    
 
     Pi= Ni/N #probability of a spanning cluster Pi(p,L)    
     P= total_area/(L*L*N) #density of a spanning cluster P(p,L)
@@ -66,25 +66,36 @@ def spanningClusterDensity(L):
 
 #Task 7: Plotting the density/probability of a spanning cluster P(p,L) against p for different L values
 
-p= np.linspace(0.4,1.0,100) #range of probability values from 0.4 to 1.0 with 100 points
-L1= spanningClusterDensity(32) 
-L2= spanningClusterDensity(64)
-L3= spanningClusterDensity(128)
-L4= spanningClusterDensity(256)
+#below code reused from task 2
+fontSize = 17 #force manually set font size for all figures
+plt.rcParams.update({
+    'font.size': fontSize,
+    'axes.labelsize': fontSize,
+    'axes.titlesize': fontSize,
+    'xtick.labelsize': fontSize,
+    'ytick.labelsize': fontSize,
+    'legend.fontsize': fontSize
+})
 
-plt.plot(p, L1[0], label='L=32')
-plt.plot(p, L2[0], label='L=64')
-plt.plot(p, L3[0], label='L=128')
-plt.plot(p, L4[0], label='L=256')
+p= np.linspace(0.4,1.0,100) #range of probability values from 0.4 to 1.0 with 100 points
+L1= spanningClusterDensity(4) 
+L2= spanningClusterDensity(8)
+L3= spanningClusterDensity(16)
+L4= spanningClusterDensity(32)
+
+plt.plot(p, L1[0], label='L=4')
+plt.plot(p, L2[0], label='L=8')
+plt.plot(p, L3[0], label='L=16')
+plt.plot(p, L4[0], label='L=32')
 plt.xlabel('p')
 plt.ylabel('P(p,L)')
 plt.legend()
 plt.show()  
 
-plt.plot(p, L1[1], label='L=32')
-plt.plot(p, L2[1], label='L=64')            
-plt.plot(p, L3[1], label='L=128')
-plt.plot(p, L4[1], label='L=256')
+plt.plot(p, L1[1], label='L=4')
+plt.plot(p, L2[1], label='L=8')            
+plt.plot(p, L3[1], label='L=16')
+plt.plot(p, L4[1], label='L=32')
 plt.xlabel('p')
 plt.ylabel('Pi(p,L)')
 plt.legend()
