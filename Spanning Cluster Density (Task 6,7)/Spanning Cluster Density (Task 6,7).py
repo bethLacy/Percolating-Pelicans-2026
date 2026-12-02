@@ -30,39 +30,65 @@ import skimage
 #Defining a function to find the density of spanning clusters Task 6, 
 #returns the density of a spanning cluster P(p,L) and probability of a spanning cluster Pi(p,L) respectively
 
-def spanningClusterDensity(p, L):
-    N= 1000 #number of simulations
-    Ni= 0 #number of simulations with a spanning cluster
-    total_area= 0 #initialise total area of spanning clusters to 0
+def spanningClusterDensity(L):
+    p= np.linspace(0.4,1.0,100) #range of probability values from 0.4 to 1.0 with 100 points
+    its = len(p) #number of iterations for the probability values
+    N= 10#number of simulations
+    Ni= np.zeros(its) #number of simulations with a spanning cluster
+    total_area= np.zeros(its) #initialise total area of spanning clusters to 0
     i= 0
-    total_area= 0 #initialise total area of spanning clusters to 0
     for i in range(N):
         z = np.random.rand(L,L) #generate a LxL array of random numbers between 0 and 1
-        m = z < p #array saying which sites are occupied or not, based on threshold prob
-        lw, num = ndimage.label(m) #which cluster as site belongs to, number of clusters
-        labelList = np.arange(lw.max() + 1) #creates a list of all the labels in the lattice
+        for j in range(its):
+            m = z < p[j] #array saying which sites are occupied or not, based on threshold prob
+            lw, num = ndimage.label(m) #which cluster as site belongs to, number of clusters
+            labelList = np.arange(lw.max() + 1) #creates a list of all the labels in the lattice
+
+            area= ndimage.sum(m, lw, index=labelList) #finds the area of each cluster and assigns it a cluster label
+            props= skimage.measure.regionprops(lw) #finds the properties of each cluster
+            spanning= False
+
+            for prop in props:
+                if (prop.bbox[2]-prop.bbox[0] == L or prop.bbox[3]-prop.bbox[1] == L): #checks if the cluster spans the lattice
+                    spanning= True
+                    Ni[j] = Ni[j] + 1 
+                    total_area[j] = total_area[j] + prop.area #adds the area of the spanning cluster to the total
+                    break   
+
         
-        area= ndimage.sum(m, lw, index=labelList) #finds the area of each cluster and assigns it a cluster label
-        props= skimage.measure.regionprops(lw) #finds the properties of each cluster
-        spanning= False
-
-        for prop in props:
-            if (prop.bbox[2]-prop.bbox[0] == L or prop.bbox[3]-prop.bbox[1] == L): #checks if the cluster spans the lattice
-                spanning= True
-                Ni= Ni + 1 
-                total_area= total_area + prop.area #adds the area of the spanning cluster to the total
-                break   
-
-        i= i + 1
 
     Pi= Ni/N #probability of a spanning cluster Pi(p,L)    
     P= total_area/(L*L*N) #density of a spanning cluster P(p,L)
-    P_final= float(P) #fixes the issue of np.float64 appearing in the answer
-    print(f"P(p, L) = {P_final}, Pi(p, L) = {Pi}")
-    return  [P_final, Pi] #returns the density of a spanning cluster and probability of a spanning cluster
+    P_final= P.tolist() #converting P to a list fixes issue of being labelled as an array
+    Pi_final= Pi.tolist() 
+    return [P_final, Pi_final] #returns the density of a spanning cluster and probability of a spanning cluster
 
 
+#Task 7: Plotting the density/probability of a spanning cluster P(p,L) against p for different L values
 
-#Testing the density of spanning clusters
-result = spanningClusterDensity(0.59, 4)
+p= np.linspace(0.4,1.0,100) #range of probability values from 0.4 to 1.0 with 100 points
+L1= spanningClusterDensity(32) 
+L2= spanningClusterDensity(64)
+L3= spanningClusterDensity(128)
+L4= spanningClusterDensity(256)
 
+plt.plot(p, L1[0], label='L=32')
+plt.plot(p, L2[0], label='L=64')
+plt.plot(p, L3[0], label='L=128')
+plt.plot(p, L4[0], label='L=256')
+plt.xlabel('p')
+plt.ylabel('P(p,L)')
+plt.legend()
+plt.show()  
+
+plt.plot(p, L1[1], label='L=32')
+plt.plot(p, L2[1], label='L=64')            
+plt.plot(p, L3[1], label='L=128')
+plt.plot(p, L4[1], label='L=256')
+plt.xlabel('p')
+plt.ylabel('Pi(p,L)')
+plt.legend()
+plt.show()  
+
+###need to up the iterations for smoother curves
+#unfinished
