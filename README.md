@@ -17,12 +17,17 @@ Finally, it uses the cluster size results to estimate the corresponding exponent
 
 The results are explained in more depth in our report, and the process is explained by the comments directly in the code.
 
-## File 2: '2D Model (Task 4,5).py'
+## File 2: '2D Model (Task 4).py'
 
-This script is used for our investigation for tasks 4 and 5 (section 4 of the report).
-It simulates cluster number density in two dimensions...
+This script is used for our investigation for task 4 of the report (section 4 of the report).
+(TODO: EXPLAIN WHAT THIS FILE DOES)
 
-## File 3: 'Spanning Cluster Density (Task 6,7).py'
+## File 3: '2D Model (Task 5).py'
+
+This script is used for our investigation for task 5 of the report (section 4 of the report).
+(TODO: EXPLAIN WHAT THIS FILE DOES)
+
+## File 4: 'Spanning Cluster Density (Task 6,7).py'
 
 This script is used for our investigation for tasks 6 and 7 (section 5 of the report).
 It...
