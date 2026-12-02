@@ -9,6 +9,7 @@ The codes here have been able to run on all of our devices locally with slightly
 ## File 1: '1D Model (Task 2).py'
 
 This script is used for our investigation for task 2 (section 2 of the report).
+
 It simulates cluster number density in one dimension and compares the simulated results against the theoretical expectation.
 It also then computes the characteristic and average cluster size, both based on theory and simulations.
 It repeats this experiment for various values of p, creating a figure of results for the c.n.d. for each. 
@@ -20,14 +21,17 @@ The results are explained in more depth in our report, and the process is explai
 ## File 2: '2D Model (Task 4).py'
 
 This script is used for our investigation for task 4 of the report (section 4 of the report).
+
 (TODO: EXPLAIN WHAT THIS FILE DOES)
 
 ## File 3: '2D Model (Task 5).py'
 
 This script is used for our investigation for task 5 of the report (section 4 of the report).
+
 (TODO: EXPLAIN WHAT THIS FILE DOES)
 
 ## File 4: 'Spanning Cluster Density (Task 6,7).py'
 
 This script is used for our investigation for tasks 6 and 7 (section 5 of the report).
-It...
+
+(TODO: EXPLAIN WHAT THIS FILE DOES)
