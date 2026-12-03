@@ -1,5 +1,13 @@
 # README
 
+## Folder structure
+
+There are 4 main folders withing this repo:
+- '.venv' contains the required files to set up the local environment
+- '1D Model (Task 2)' contains one file with all the code for Task 2
+- '2D Model (Task 4,5)' contains two files with code for Tasks 4 and 5
+- 'Spanning Cluster Density (Task 6,7)' contains one file with code for Tasks 6 and 7
+
 ## Required installations
 
 The folder .venv contains a python environment which has been configured to include the required libraries without the need for local installations.
