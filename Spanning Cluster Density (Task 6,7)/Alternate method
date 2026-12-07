@@ -25,13 +25,12 @@ from scipy import ndimage
 #SpanningClusterDensity will return the probability that a site belongs to a spanning cluster
 #Given a probability p and a lattice size L
 
+p= np.linspace(0.4,1.0,200) #range of probability values from 0.4 to 1.0 with 100 points
 
 #Defining a function to find the density of spanning clusters Task 6
 
-def spanningClusterDensity(L):
-    N= 1000 #number of simulations
+def spanningClusterDensity(p, L, N):
     i= 0
-    p= np.linspace(0.4,1.0,200) #range of probability values from 0.4 to 1.0 with 100 points
     Ni= np.zeros(len(p)) #number of simulations with a spanning cluster
     total_area= np.zeros(len(p)) #initialise total area of spanning clusters to 0
     for i in range(N):
@@ -80,28 +79,67 @@ plt.rcParams.update({
     'legend.fontsize': fontSize
 })
 p= np.linspace(0.4,1.0,200) #range of probability values from 0.4 to 1.0 with 200 points
-L1= spanningClusterDensity(16) 
-L2= spanningClusterDensity(32)
-L3= spanningClusterDensity(64)
-L4= spanningClusterDensity(128)
+#L1= spanningClusterDensity(p, 16, 1000)
+#L2= spanningClusterDensity(p, 32, 1000)
+#L3= spanningClusterDensity(p, 64, 1000)
+#L4= spanningClusterDensity(p, 128, 1000)
 
-plt.plot(p, L1[0], label='L=16')
-plt.plot(p, L2[0], label='L=32')
-plt.plot(p, L3[0], label='L=64')
-plt.plot(p, L4[0], label='L=128')
-plt.xlabel('Probability (p)')
-plt.ylabel('Density of Spanning Clusters P(p,L)')
-plt.legend()
-plt.show()  
+#plt.plot(p, L1[0], label='L=16')
+#plt.plot(p, L2[0], label='L=32')
+#plt.plot(p, L3[0], label='L=64')
+#plt.plot(p, L4[0], label='L=128')
+#plt.xlabel('Probability (p)')
+#plt.ylabel('Density of Spanning Clusters P(p,L)')
+#plt.legend()
+#plt.show()  
 
-plt.plot(p, L1[1], label='L=16')
-plt.plot(p, L2[1], label='L=32')            
-plt.plot(p, L3[1], label='L=64')
-plt.plot(p, L4[1], label='L=128')
-plt.xlabel('Probability (p)')
-plt.ylabel(r'Probability of Spanning Cluster $\Pi(p,L)$')
-plt.legend()
-plt.show()  
+#plt.plot(p, L1[1], label='L=16')
+#plt.plot(p, L2[1], label='L=32')            
+#plt.plot(p, L3[1], label='L=64')
+##plt.plot(p, L4[1], label='L=128')
+#plt.xlabel('Probability (p)')
+#plt.ylabel(r'Probability of Spanning Cluster $\Pi(p,L)$')
+#plt.legend()
+#plt.show()  
 
 
+#Task 7 continued, investigating exact values for small L
+p_exact= np.linspace(0,1.0,50) #just giving a larger range to investigate entire curve, but still same distance between points
 
+#For L=1 Refer to the book page 12 for the formula
+PiL1= p_exact #the probability of a spanning cluster is equal to the probability of a site being occupied
+PL1= p_exact #the density of a spanning cluster is equal to the probability of a site being occupied
+
+#line_L1= spanningClusterDensity(p_exact, 1, 1000) #run the simulation for L=1
+#plt.plot(p_exact, PiL1, linewidth=4, label='L=1 (Exact)')
+#plt.plot(p_exact, line_L1[1], 'o', label='L=1 (Simulation)', markersize=4)
+#plt.xlabel('Probability (p)')   
+#plt.ylabel(r'Probability of Spanning Cluster $\Pi(p,L)$')
+#plt.grid(True)
+#plt.legend()
+#plt.show()
+
+#plt.plot(p_exact, PL1, linewidth=4, label='L=1 (Exact)')
+#plt.plot(p_exact, line_L1[0], 'o', label='L=1 (Simulation)', markersize=4)
+#plt.xlabel('Probability (p)')
+#plt.ylabel('Density of Spanning Clusters P(p,L)')
+#plt.grid(True)
+#plt.legend()
+#plt.show()  
+
+#Formula taken from book page 14
+#For L=2 the exact formula for the probability of a spanning cluster is given by:
+
+PiL2= 4*(p_exact**2)*(1-p_exact)**2 + 4*(p_exact**3)*(1-p_exact) + p_exact**4
+
+#also need to compare to our simulation for L=2
+
+line_L2= spanningClusterDensity(p_exact, 2, 1000) #run the simulation for L=2
+
+#plt.plot(p_exact, PiL2, linewidth=4, label='L=2 (Exact)')
+#plt.plot(p_exact, line_L2[1], 'o', label='L=2 (Simulation)', markersize=4)
+#plt.xlabel('Probability (p)')
+#plt.ylabel(r'Probability of Spanning Cluster $\Pi(p,L)$')
+#plt.grid(True)
+#plt.legend()
+#plt.show()
