@@ -1,6 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.ndimage import measurements
+fontSize=14
+plt.rcParams.update({'font.size': fontSize})
 M=500 #change to lower value if taking too long to run
 L=50
 a=1.2
