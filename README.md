@@ -38,8 +38,17 @@ This script is used for our investigation for task 5 of the report (section 4 of
 
 (TODO: EXPLAIN WHAT THIS FILE DOES)
 
-## File 4: 'Spanning Cluster Density (Task 6,7).py'
+## File 4: 'Tasks_6_7_investigating_spanning_clusters.py'
 
 This script is used for our investigation for tasks 6 and 7 (section 5 of the report).
 It calculates the density of the spanning cluster and probability of a spanning cluster across a range of probabilities for different values of L, we investigated L across powers of two (L= 16, 32, 64, 128). 
 Expect a runtime of a few minutes as lots of iterations are required for the larger arrays.
+
+The program uses builtin functions from packages like scipy to efficiently check if a 2 dimensional system is percolating and to find the area of any spanning clusters. The function spanningClusterDensity outputs two arguments, the first being P(p,L) and the second being Pi(p,L)
+
+Task 7 investigates how the density of the spanning cluster and the probability of a spanning cluster changes across different L values. You can observe code that lots the relevant graphs
+
+Task 7 also investigates the exact vs simulated values for the density of the spanning cluster and the probability of a spanning cluster, it does so by running the spanningClusterDensity function with a range of small L values
+
+The scaling exponents file focuses on the last part of task 7
+
