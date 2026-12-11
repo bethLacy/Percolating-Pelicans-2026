@@ -80,8 +80,8 @@ plt.rcParams.update({
     'font.size': fontSize,
     'axes.labelsize': fontSize,
     'axes.titlesize': fontSize,
-    'xtick.labelsize': fontSize,
-    'ytick.labelsize': fontSize,
+    'xtick.labelsize': fontSize-1,
+    'ytick.labelsize': fontSize-1,
     'legend.fontsize': fontSize
 })
 p= np.linspace(0.4,1.0,200) #range of probability values from 0.4 to 1.0 with 200 points
@@ -127,6 +127,7 @@ plt.plot(p_exact, PiL1, linewidth=4, label='L=1 (Exact)')
 plt.plot(p_exact, line_L1[1], 'o', label='L=1 (Simulation)', markersize=4)
 plt.xlabel('Probability (p)')   
 plt.ylabel(r'$\Pi(p,L)$')
+plt.title('Probability for L=1')
 plt.grid(True)
 plt.legend()
 
@@ -135,7 +136,8 @@ plt.sca(axs[1, 0])
 plt.plot(p_exact, PL1, linewidth=4, label='L=1 (Exact)')
 plt.plot(p_exact, line_L1[0], 'o', label='L=1 (Simulation)', markersize=4)
 plt.xlabel('Probability (p)')
-plt.ylabel(r'$P(p,L)$')
+plt.ylabel('P(p,L)')
+plt.title('Density for L=1')
 plt.grid(True)
 plt.legend()
   
@@ -144,7 +146,7 @@ plt.legend()
 #For L=2 the exact formula for the probability of a spanning cluster is given by:
 
 PiL2= 4*(p_exact**2)*(1-p_exact)**2 + 4*(p_exact**3)*(1-p_exact) + p_exact**4
-PlL2= 2*(p_exact**2) - p_exact**3
+PL2= 2*(p_exact**2) - p_exact**3
 
 
 #also need to compare to our simulation for L=2
@@ -156,14 +158,16 @@ plt.plot(p_exact, PiL2, linewidth=4, label='L=2 (Exact)')
 plt.plot(p_exact, line_L2[1], 'o', label='L=2 (Simulation)', markersize=4)
 plt.xlabel('Probability (p)')
 plt.ylabel(r'$\Pi(p,L)$')
+plt.title('Probability for L=2')
 plt.grid(True)
 plt.legend()
 
 plt.sca(axs[1, 1])
-plt.plot(p_exact, PlL2, linewidth=4, label='L=2 (Exact)')
+plt.plot(p_exact, PL2, linewidth=4, label='L=2 (Exact)')
 plt.plot(p_exact, line_L2[0], 'o', label='L=2 (Simulation)', markersize=4)
 plt.xlabel('Probability (p)')
-plt.ylabel(r'$P(p,L)$')
+plt.ylabel('P(p,L)')
+plt.title('Density for L=2')
 plt.grid(True)
 plt.legend()
 plt.show()
