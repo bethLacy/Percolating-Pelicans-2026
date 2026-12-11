@@ -36,13 +36,13 @@ The results are explained in more depth in our report, and the process is explai
 
 This script is used for our investigation for task 4 of the report (section 4 of the report).
 
-This script is used to plot the cluster number density against the size of the cluster for different values of L and a to show the affects each of these have on the plots on a 2 dimensional model, where we chose our values of L = {5,100}, a ={1.2,5}, where we chose a logarithmic graph for readability of results, where we vary the value p to show how the graphs change with the given p value.
+This script is used to plot the cluster number density against the size of the cluster for different values of L and a to show the affects each of these have on the plots on a 2 dimensional model, where we chose our values of L = {5,100}, a ={1.2,5}, where we chose a logarithmic graph for readability of results, where we vary the value p to show how the graphs change with the given p value. (used matplotlib.org to get code to customise graphs)
 
 ## File 3: '2D Model (Task 5).py'
 
 This script is used for our investigation for task 5 of the report (section 4 of the report).
 
-This script plots the cluster number density against the size of the cluster for L=50 and a =1.2 for varying values of p so we can investigste the behaviour of the graph as p approaches it critical value.
+This script plots the cluster number density against the size of the cluster for L=50 and a =1.2 for varying values of p so we can investigste the behaviour of the graph as p approaches it critical value. (used matplotlib.org to get code to customise graphs)
 
 ## File 4: 'Tasks_6_7_investigating_spanning_clusters.py'
 
