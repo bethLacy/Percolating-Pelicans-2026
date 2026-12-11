@@ -14,6 +14,12 @@ The folder .venv contains a python environment which has been configured to incl
 This environment uses python 3.14.2, so this will need to be installed on your device, and you may need to try changing your python interpreter if you run into problems.
 The codes here have been able to run on all of our devices locally with slightly different installations, so if there are issues it will likely be device specific rather than an issue with our coding.
 
+## Troubleshooting
+
+If you run into issues with library installations, it may be wise to try switching the interpreter to your own python installation (3.14+) and installing libraries locally (using "pip install numpy matplotlib scipy").
+
+If code seems to be taking a long time to run this is likely by design due to high iteration counts, give it a few minutes and it should run successfully.
+
 ## File 1: '1D Model (Task 2).py'
 
 This script is used for our investigation for task 2 (section 2 of the report).
