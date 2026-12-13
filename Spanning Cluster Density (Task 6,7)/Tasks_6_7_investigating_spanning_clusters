@@ -90,7 +90,7 @@ L2= spanningClusterDensity(p, 32, 1000)
 L3= spanningClusterDensity(p, 64, 1000)
 L4= spanningClusterDensity(p, 128, 1000)
 
-fig1,axs1 = plt.subplots(1,2)
+fig1,axs1 = plt.subplots(1,2) #see 2 in referneces on report for plotting multiple graphs in one figure
 
 plt.sca(axs1[0])
 plt.plot(p, L1[0], label='L=16')
@@ -151,6 +151,7 @@ plt.legend()
 #For L=2 the exact formula for the probability of a spanning cluster is given by:
 
 PiL2= 4*(p_exact**2)*(1-p_exact)**2 + 4*(p_exact**3)*(1-p_exact) + p_exact**4
+#for the exact density derived by me using concepts from page 12-14 of the book
 PL2= 2*(p_exact**2) - p_exact**3
 
 
